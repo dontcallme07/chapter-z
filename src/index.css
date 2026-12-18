@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-deep-teal: #123138;
+  --color-charcoal: #0F1113;
+  --color-muted-gold: #C2B280;
+  --color-sage-gray: #E3E8E8;
+  --color-muted-teal: #3A5A60;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #0F1113;
+    color: #FFFFFF;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(-1.5deg);
+  }
+  33% {
+    transform: translateY(-14px) translateX(6px) rotate(1.5deg);
+  }
+  66% {
+    transform: translateY(-7px) translateX(-5px) rotate(-0.8deg);
+  }
+}
+
+@keyframes shimmerGold {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes victoryDance {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-18px) rotate(-6deg) scale(1.05);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg) scale(0.98);
+  }
+  75% {
+    transform: translateY(-18px) rotate(6deg) scale(1.05);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow var(--float-dur, 6s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-victory-dance {
+  animation: victoryDance 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-fade-in-up,
+  .animate-victory-dance {
+    animation: none !important;
+  }
+}

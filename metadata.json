@@ -1,0 +1,6 @@
+{
+  "name": "Happy Birthday Zunairah",
+  "description": "A personalized luxury birthday experience website created for Zunairah by Faraz.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
