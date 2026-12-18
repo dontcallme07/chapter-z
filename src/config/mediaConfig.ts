@@ -7,9 +7,12 @@ export interface AudioTrackConfig {
   mood: 'romantic' | 'mashup' | 'celebration';
 }
 
+import heroSunsetBackground from '../assets/images/hero_sunset_mountains_1797523471374.jpg';
+import { publicAsset } from '../utils/publicAsset';
+
 export const MEDIA_CONFIG = {
-  heroSunsetBackground: '/src/assets/images/hero_sunset_mountains_1797523471374.jpg',
-  avocadoCharacter: '/assets/aistudio/WhatsApp_Image_2026-12-15_at_9.19.56_PM_b9edb1c0.jpeg',
+  heroSunsetBackground,
+  avocadoCharacter: publicAsset('assets/aistudio/WhatsApp_Image_2026-12-15_at_9.19.56_PM_b9edb1c0.jpeg'),
 };
 
 /**

@@ -10,6 +10,7 @@ import { LuckySpinSection } from './components/LuckySpinSection';
 import { BirthdayLetterSection } from './components/BirthdayLetterSection';
 import { BirthdayCakeSection } from './components/BirthdayCakeSection';
 import { FinalCelebrationSection } from './components/FinalCelebrationSection';
+import { publicAsset } from './utils/publicAsset';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('hero');
@@ -53,7 +54,7 @@ export default function App() {
   const handleStartAvocadoRunner = () => {
     setActiveGame('avocado');
     audioEngine.pauseWebsite();
-    if (gameMusicEnabled) audioEngine.playGameMusic('/assets/blue-instrumental.mp3');
+    if (gameMusicEnabled) audioEngine.playGameMusic(publicAsset('assets/blue-instrumental.mp3'));
     setAvocadoActivationToken((prev) => prev + 1);
     scrollToSection('avocado-runner');
   };
@@ -62,7 +63,7 @@ export default function App() {
     setActiveGame('spin');
     setAvocadoActivationToken((prev) => prev + 1);
     audioEngine.pauseWebsite();
-    if (gameMusicEnabled) audioEngine.playGameMusic('/assets/blue-instrumental.mp3');
+    if (gameMusicEnabled) audioEngine.playGameMusic(publicAsset('assets/blue-instrumental.mp3'));
     scrollToSection('lucky-spin');
   };
 
@@ -81,7 +82,7 @@ export default function App() {
       setActiveGame(sectionId === 'avocado-runner' ? 'avocado' : 'spin');
       setAvocadoActivationToken((prev) => prev + 1);
       audioEngine.pauseWebsite();
-      if (gameMusicEnabled) audioEngine.playGameMusic('/assets/blue-instrumental.mp3');
+      if (gameMusicEnabled) audioEngine.playGameMusic(publicAsset('assets/blue-instrumental.mp3'));
     } else if (activeGame) {
       stopGameMusic();
     }
@@ -93,7 +94,7 @@ export default function App() {
     setGameMusicEnabled(nextEnabled);
     if (nextEnabled) {
       if (activeGame) {
-        audioEngine.playGameMusic('/assets/blue-instrumental.mp3');
+        audioEngine.playGameMusic(publicAsset('assets/blue-instrumental.mp3'));
       } else {
         audioEngine.explicitStart();
       }
@@ -134,7 +135,7 @@ export default function App() {
           onGameFinished={handleGameFinished}
           onGameStarted={() => {
             setActiveGame('avocado');
-            if (gameMusicEnabled) audioEngine.playGameMusic('/assets/blue-instrumental.mp3');
+            if (gameMusicEnabled) audioEngine.playGameMusic(publicAsset('assets/blue-instrumental.mp3'));
           }}
           onReturnToMenu={() => {
             stopGameMusic();
@@ -147,7 +148,7 @@ export default function App() {
           onGameFinished={handleGameFinished}
           onGameStarted={() => {
             setActiveGame('spin');
-            if (gameMusicEnabled) audioEngine.playGameMusic('/assets/blue-instrumental.mp3');
+            if (gameMusicEnabled) audioEngine.playGameMusic(publicAsset('assets/blue-instrumental.mp3'));
           }}
           onReturnToMenu={() => {
             stopGameMusic();

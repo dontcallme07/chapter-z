@@ -1,4 +1,5 @@
 import { AUDIO_TRACKS, type AudioTrackConfig } from '../config/mediaConfig';
+import { publicAsset } from './publicAsset';
 
 type AudioListener = (state: AudioEngineState) => void;
 
@@ -23,7 +24,7 @@ class BirthdayAudioEngine {
   private synthStep = 0;
   private websiteLimitReached = false;
   private timeUpdateAttached = false;
-  private websitePath = '/assets/tum-tak.mp3';
+  private websitePath = publicAsset('assets/tum-tak.mp3');
 
   private state: AudioEngineState = {
     isPlaying: false,
